@@ -27,7 +27,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Registration initiated... (Supabase configuration pending)',
+            'Registro iniciado... (Configuración de Supabase pendiente)',
             style: TextStyle(color: Colors.black),
           ),
           backgroundColor: Colors.cyanAccent,
@@ -45,10 +45,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF1E1B29),
-              Color(0xFF0F0E17),
-            ],
+            colors: [Color(0xFF1E1B29), Color(0xFF0F0E17)],
           ),
         ),
         child: Center(
@@ -78,12 +75,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Join the game and challenge your friends',
+                    'Únete al juego y desafía a tus amigos',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 16,
-                    ),
+                    style: TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                   const SizedBox(height: 40),
                   // Email Field
@@ -92,8 +86,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     keyboardType: TextInputType.emailAddress,
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.email_outlined, color: Colors.pinkAccent),
-                      labelText: 'Email Address',
+                      prefixIcon: const Icon(
+                        Icons.email_outlined,
+                        color: Colors.pinkAccent,
+                      ),
+                      labelText: 'Correo Electrónico',
                       labelStyle: const TextStyle(color: Colors.white70),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -108,10 +105,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return 'Por favor ingresa tu correo';
                       }
-                      if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                        return 'Enter a valid email address';
+                      if (!RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value)) {
+                        return 'Ingresa un correo válido';
                       }
                       return null;
                     },
@@ -123,8 +122,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: true,
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.lock_outline_rounded, color: Colors.pinkAccent),
-                      labelText: 'Password',
+                      prefixIcon: const Icon(
+                        Icons.lock_outline_rounded,
+                        color: Colors.pinkAccent,
+                      ),
+                      labelText: 'Contraseña',
                       labelStyle: const TextStyle(color: Colors.white70),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -139,10 +141,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
+                        return 'Por favor ingresa tu contraseña';
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return 'La contraseña debe tener al menos 6 caracteres';
                       }
                       return null;
                     },
@@ -154,8 +156,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: true,
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.lock_reset_rounded, color: Colors.pinkAccent),
-                      labelText: 'Confirm Password',
+                      prefixIcon: const Icon(
+                        Icons.lock_reset_rounded,
+                        color: Colors.pinkAccent,
+                      ),
+                      labelText: 'Confirmar Contraseña',
                       labelStyle: const TextStyle(color: Colors.white70),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -170,10 +175,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please confirm your password';
+                        return 'Por favor confirma tu contraseña';
                       }
                       if (value != _passwordController.text) {
-                        return 'Passwords do not match';
+                        return 'Las contraseñas no coinciden';
                       }
                       return null;
                     },
@@ -193,7 +198,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       shadowColor: Colors.cyanAccent.withOpacity(0.5),
                     ),
                     child: const Text(
-                      'Sign Up',
+                      'Registrarse',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -205,7 +210,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   TextButton(
                     onPressed: () => context.pop(),
                     child: const Text(
-                      'Already have an account? Log In',
+                      '¿Ya tienes una cuenta? Inicia sesión',
                       style: TextStyle(color: Colors.pinkAccent),
                     ),
                   ),

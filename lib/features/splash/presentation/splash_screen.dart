@@ -98,7 +98,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       const SizedBox(height: 30),
                       // App Title
                       const Text(
-                        'TRUTH OR DARE',
+                        'VERDAD O RETO',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 32,
@@ -114,7 +114,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        'Choose Your Fate',
+                        'Elige tu destino',
                         style: TextStyle(
                           color: Colors.cyanAccent,
                           fontSize: 16,

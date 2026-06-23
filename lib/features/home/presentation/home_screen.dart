@@ -11,25 +11,25 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final List<String> _truths = [
-    'What is your biggest secret?',
-    'Who was the last person you lied to?',
-    'What is the most embarrassing thing you have ever done?',
-    'Have you ever cheated on a test?',
-    'What is your biggest fear about the future?',
+    '¿Cuál es tu mayor secreto?',
+    '¿Quién fue la última persona a la que le mentiste?',
+    '¿Qué es lo más vergonzoso que has hecho?',
+    '¿Alguna vez has hecho trampa en un examen?',
+    '¿Cuál es tu mayor temor sobre el futuro?',
   ];
 
   final List<String> _dares = [
-    'Sing a song selected by the other players.',
-    'Do 20 push-ups in 30 seconds.',
-    'Dance for 1 minute without music.',
-    'Speak in an accent for the next two rounds.',
-    'Let another player send a text message from your phone.',
+    'Canta una canción elegida por los demás jugadores.',
+    'Haz 20 lagartijas en 30 segundos.',
+    'Baila durante 1 minuto sin música.',
+    'Habla con un acento extranjero durante las siguientes dos rondas.',
+    'Deja que otro jugador envíe un mensaje de texto desde tu teléfono.',
   ];
 
   final List<Map<String, String>> _history = [
-    {'player': 'Alex', 'type': 'Truth', 'outcome': 'Completed'},
-    {'player': 'Sofia', 'type': 'Dare', 'outcome': 'Failed'},
-    {'player': 'Mateo', 'type': 'Truth', 'outcome': 'Completed'},
+    {'player': 'Alex', 'type': 'Verdad', 'outcome': 'Completado'},
+    {'player': 'Sofía', 'type': 'Reto', 'outcome': 'Fallado'},
+    {'player': 'Mateo', 'type': 'Verdad', 'outcome': 'Completado'},
   ];
 
   void _showChoiceDialog(String type, List<String> options, Color primaryColor) {
@@ -69,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'Your Challenge:',
+                  'Tu Desafío:',
                   style: TextStyle(color: Colors.white70, fontSize: 16, fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 15),
@@ -91,9 +91,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () {
                         setState(() {
                           _history.insert(0, {
-                            'player': 'You',
+                            'player': 'Tú',
                             'type': type,
-                            'outcome': 'Completed',
+                            'outcome': 'Completado',
                           });
                         });
                         Navigator.of(context).pop();
@@ -106,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       child: const Text(
-                        'Completed',
+                        'Completado',
                         style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -114,22 +114,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () {
                         setState(() {
                           _history.insert(0, {
-                            'player': 'You',
+                            'player': 'Tú',
                             'type': type,
-                            'outcome': 'Failed',
+                            'outcome': 'Fallado',
                           });
                         });
                         Navigator.of(context).pop();
                       },
                       style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: Colors.white30),
+                        side: const BorderSide(color: Colors.white30),
                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
                       child: const Text(
-                        'Forfeit',
+                        'Rendirse',
                         style: TextStyle(color: Colors.white70),
                       ),
                     ),
@@ -151,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: const Color(0xFF1E1B29),
         elevation: 0,
         title: const Text(
-          'Truth or Dare',
+          'Verdad o Reto',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -161,10 +161,10 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded, color: Colors.pinkAccent),
-            tooltip: 'Log Out',
+            tooltip: 'Cerrar Sesión',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Logged out successfully.')),
+                const SnackBar(content: Text('Sesión cerrada exitosamente.')),
               );
               context.go('/login');
             },
@@ -199,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     children: [
                       Text(
-                        'Ready to Play?',
+                        '¿Listos para jugar?',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 22,
@@ -208,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       SizedBox(height: 8),
                       Text(
-                        'Gather your friends, choose a category, and take turns selecting Truth or Dare!',
+                        '¡Reúne a tus amigos, elige una categoría y túrnense para seleccionar Verdad o Reto!',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white70,
@@ -227,7 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     // TRUTH Selection Card
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => _showChoiceDialog('Truth', _truths, Colors.cyanAccent),
+                        onTap: () => _showChoiceDialog('Verdad', _truths, Colors.cyanAccent),
                         child: Container(
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
@@ -258,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               SizedBox(height: 15),
                               Text(
-                                'TRUTH',
+                                'VERDAD',
                                 style: TextStyle(
                                   color: Colors.cyanAccent,
                                   fontSize: 24,
@@ -275,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     // DARE Selection Card
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => _showChoiceDialog('Dare', _dares, Colors.pinkAccent),
+                        onTap: () => _showChoiceDialog('Reto', _dares, Colors.pinkAccent),
                         child: Container(
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
@@ -306,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               SizedBox(height: 15),
                               Text(
-                                'DARE',
+                                'RETO',
                                 style: TextStyle(
                                   color: Colors.pinkAccent,
                                   fontSize: 24,
@@ -325,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 25),
               // Recent Activity Feed
               const Text(
-                'Recent Activity',
+                'Actividad Reciente',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -345,8 +345,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   separatorBuilder: (context, index) => const Divider(color: Color(0xFF2E2B3E)),
                   itemBuilder: (context, index) {
                     final item = _history[index];
-                    final isTruth = item['type'] == 'Truth';
-                    final isCompleted = item['outcome'] == 'Completed';
+                    final isTruth = item['type'] == 'Verdad';
+                    final isCompleted = item['outcome'] == 'Completado';
 
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -369,7 +369,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  'Chose ${item['type']}',
+                                  'Eligió ${item['type']}',
                                   style: TextStyle(
                                     color: isTruth ? Colors.cyanAccent : Colors.pinkAccent,
                                     fontSize: 12,

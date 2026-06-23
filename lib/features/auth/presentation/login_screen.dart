@@ -25,7 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
       // Mock log in success for routing demo
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Logging in... (Supabase configuration pending)'),
+          content: Text('Iniciando sesión... (Configuración de Supabase pendiente)'),
           backgroundColor: Colors.pinkAccent,
         ),
       );
@@ -63,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 20),
                   const Text(
-                    'Welcome Back',
+                    'Te damos la bienvenida',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
@@ -74,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Sign in to challenge your friends!',
+                    '¡Inicia sesión para desafiar a tus amigos!',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white70,
@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.email_outlined, color: Colors.cyanAccent),
-                      labelText: 'Email Address',
+                      labelText: 'Correo Electrónico',
                       labelStyle: const TextStyle(color: Colors.white70),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -104,10 +104,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return 'Por favor ingresa tu correo';
                       }
                       if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                        return 'Enter a valid email address';
+                        return 'Ingresa un correo válido';
                       }
                       return null;
                     },
@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.lock_outline_rounded, color: Colors.cyanAccent),
-                      labelText: 'Password',
+                      labelText: 'Contraseña',
                       labelStyle: const TextStyle(color: Colors.white70),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15.0),
@@ -135,10 +135,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
+                        return 'Por favor ingresa tu contraseña';
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return 'La contraseña debe tener al menos 6 caracteres';
                       }
                       return null;
                     },
@@ -157,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       shadowColor: Colors.pinkAccent.withOpacity(0.5),
                     ),
                     child: const Text(
-                      'Log In',
+                      'Iniciar Sesión',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -170,7 +170,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextButton(
                     onPressed: () => context.push('/register'),
                     child: const Text(
-                      "Don't have an account? Sign Up",
+                      '¿No tienes una cuenta? Regístrate',
                       style: TextStyle(color: Colors.cyanAccent),
                     ),
                   ),
@@ -182,7 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 10),
                         child: Text(
-                          'OR',
+                          'O',
                           style: TextStyle(color: Colors.white38),
                         ),
                       ),
@@ -195,7 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () => context.go('/home'),
                     icon: const Icon(Icons.play_arrow_rounded, color: Colors.cyanAccent),
                     label: const Text(
-                      'Try Demo Mode',
+                      'Probar modo Demo',
                       style: TextStyle(color: Colors.cyanAccent, fontWeight: FontWeight.bold),
                     ),
                     style: OutlinedButton.styleFrom(
